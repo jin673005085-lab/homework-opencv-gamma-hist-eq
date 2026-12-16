@@ -67,7 +67,7 @@
 Gamma 矫正是典型的非线性点运算（Power-Law Transformation）：
 
 $$
-I_{\text{out}}(x, y) = \operatorname{clip}_{[0,255]}\left(\operatorname{round}\left(255 \times \left(\frac{I_{\text{in}}(x, y)}{255.0}\right)^{\gamma}\right)\right)
+I_{\mathrm{out}}(x, y) = \mathrm{clip}_{[0,255]}\left(\mathrm{round}\left(255 \times \left(\frac{I_{\mathrm{in}}(x, y)}{255.0}\right)^{\gamma}\right)\right)
 $$
 
 - 当 `gamma < 1` 时（如 `0.4`、`0.25`），映射曲线在低灰度区斜率远大于 1，能够将压缩在 `[0, 30]` 的暗部灰度显著拉开，增强阴影细节；代价是高光区域斜率变小，亮部层次有所压缩。
@@ -96,7 +96,7 @@ const int totalCols = src.cols * src.channels();
 直方图均衡化通过统计灰度概率密度 `p(r_k) = n_k / (W × H)` 并计算累积分布函数（CDF）：
 
 $$
-s_k = \operatorname{round}\left(255 \sum_{j=0}^{k} p(r_j)\right)
+s_k = \mathrm{round}\left(255 \sum_{j=0}^{k} p(r_j)\right)
 $$
 
 把原本集中在局部窄区间的灰度级尽可能均匀展宽到整个 `[0, 255]` 动态范围，从而提升图像全局对比度。
